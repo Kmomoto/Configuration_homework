@@ -19,3 +19,15 @@ echo '1.0' | ./run.sh --output result.json
 Строковый комментарий начинается с `%`. Многострочный начинается с
 `=begin` и заканчивается `=cut` на отдельных строках.
 Повторные имена и обращения к неизвестным константам считаются ошибками.
+
+## Примеры и тесты
+
+```sh
+mkdir -p build
+./run.sh -o build/network.json < examples/network.conf
+./run.sh -o build/warehouse.json < examples/warehouse.conf
+./run.sh -o build/climate.json < examples/climate.conf
+make test
+```
+
+Примеры описывают сетевые настройки, склад и климатические датчики.
