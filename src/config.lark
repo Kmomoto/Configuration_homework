@@ -1,0 +1,15 @@
+start: definition* value
+definition: "def" NAME ":=" value
+?value: NUMBER          -> number
+      | dictionary
+      | "$" NAME "$"    -> reference
+dictionary: "{" entry* "}"
+entry: NAME "->" value "."
+NAME: /[_a-z]+/
+NUMBER: /[+-]?\d+\.\d+/
+LINE_COMMENT: /%[^\r\n]*/
+BLOCK_COMMENT: /(?ms:^[ \t]*=begin[ \t]*\r?\n.*?^[ \t]*=cut[ \t]*(?=\r?$))/
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
